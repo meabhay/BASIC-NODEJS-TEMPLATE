@@ -1,5 +1,6 @@
 const infoController = require("./infoController");
 
 module.exports = {
-    infoController: infoController,
+  infoController: infoController,
+  airplaneController: require("./airplane-controller"),
 };
