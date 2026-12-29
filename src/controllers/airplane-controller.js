@@ -1,22 +1,17 @@
+const { StatusCodes } = require("http-status-codes");
 const { AirplaneService } = require("../services");
 
 async function createAirplane(req, res) {
   try {
     const airplane = await AirplaneService.createAirplane(req.body);
-    return res.status(201).json({
-      data: airplane,
-      success: true,
-      message: "Successfully created a airplane",
-      err: {},
-    });
+    SuccessResponse.message = "Successfully created a airplane";
+    SuccessResponse.data = airplane;
+    return res.status(StatusCodes.CREATED).json(SuccessResponse);
   } catch (error) {
     console.log(error);
-    return res.status(500).json({
-      data: {},
-      success: false,
-      message: "Not able to create a airplane",
-      err: error,
-    });
+    ErrorResponse.message = "Not able to create a airplane";
+    ErrorResponse.error = error;
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json(ErrorResponse);
   }
 }
 
